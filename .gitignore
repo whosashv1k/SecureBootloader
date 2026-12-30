@@ -1,0 +1,12 @@
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+.DS_Store
+
+# never commit signing or encryption keys
+*.pem
+*.key
+keys/

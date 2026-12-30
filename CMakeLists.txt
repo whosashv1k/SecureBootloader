@@ -20,6 +20,9 @@ enable_language(C CXX ASM)
 
 set(PROJECT_NAME SecureBootloader)
 
+# libopencm3 provides the STM32F4 peripheral headers and library.
+set(LIBOPENCM3_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libopencm3")
+
 # Create an executable object type
 add_executable(${PROJECT_NAME})
 
@@ -35,7 +38,7 @@ target_sources(${PROJECT_NAME} PRIVATE
 
 # Add include directories
 target_include_directories(${PROJECT_NAME} PRIVATE
-  # User defined include directories
+  "${LIBOPENCM3_DIR}/include"
 )
 
 # Compiler options
@@ -45,7 +48,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 
 # Add additional defined symbols
 target_compile_definitions(${PROJECT_NAME} PRIVATE
-  # Add additional defined symbols here
+  STM32F4
 )
 
 # Linker options
@@ -60,5 +63,5 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 
 # Add additional linker libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE
-  # Add additional linker libraries here
+  "${LIBOPENCM3_DIR}/lib/libopencm3_stm32f4.a"
 )

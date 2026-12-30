@@ -1,5 +1,10 @@
 {
     "cmake.cmakePath": "cube-cmake",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/Debug/compile_commands.json",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build/Debug",
+        "--query-driver=/opt/homebrew/bin/arm-none-eabi-gcc"
+    ],
     "cmake.configureArgs": [
         "-DCMAKE_COMMAND=cube-cmake"
     ],
